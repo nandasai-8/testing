@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Glass House — Bangalore</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #f5f2ed;
+            --cream: #ece8e0;
+            --gold: #b89b6a;
+            --gold-light: #d4bc94;
+            --text-muted: #7a7570;
+            --glass-bg: rgba(245, 242, 237, 0.06);
+            --nav-h: 72px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(184, 155, 106, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.95), transparent);
+            transition: background 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.97);
+            border-bottom: 1px solid rgba(184, 155, 106, 0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(245, 242, 237, 0.65);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid rgba(184, 155, 106, 0.4);
+            padding: 10px 24px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: var(--white);
+            transition: all 0.4s;
+            transform-origin: center;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* SIDE MENU */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(400px, 100%);
+            height: 100vh;
+            background: #0f0f0d;
+            border-left: 1px solid rgba(184, 155, 106, 0.15);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            padding: 100px 48px 48px;
+            transition: right 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .side-menu.open {
+            right: 0;
+        }
+
+        .side-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 199;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        .side-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .side-menu nav-label {
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+            display: block;
+        }
+
+        .side-links {
+            list-style: none;
+        }
+
+        .side-links li {
+            border-bottom: 1px solid rgba(245, 242, 237, 0.07);
+            overflow: hidden;
+        }
+
+        .side-links a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 300;
+            color: rgba(245, 242, 237, 0.75);
+            text-decoration: none;
+            padding: 18px 0;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+
+        .side-links a:hover {
+            color: var(--white);
+            padding-left: 8px;
+        }
+
+        .side-links a .arrow {
+            font-size: 18px;
+            color: var(--gold);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .side-links a:hover .arrow {
+            opacity: 1;
+        }
+
+        .side-footer {
+            margin-top: auto;
+            padding-top: 32px;
+            border-top: 1px solid rgba(245, 242, 237, 0.07);
+        }
+
+        .side-footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .side-footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 40px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0.85) 100%),
+                repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 80px,
+                    rgba(184, 155, 106, 0.03) 80px,
+                    rgba(184, 155, 106, 0.03) 81px),
+                repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 80px,
+                    rgba(184, 155, 106, 0.03) 80px,
+                    rgba(184, 155, 106, 0.03) 81px);
+            background-color: #1a1812;
+        }
+
+        /* Animated glass panes */
+        .glass-pane {
+            position: absolute;
+            border: 1px solid rgba(184, 155, 106, 0.12);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .pane-1 {
+            width: 55%;
+            height: 80%;
+            top: 10%;
+            left: 5%;
+        }
+
+        .pane-2 {
+            width: 40%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+        }
+
+        .pane-3 {
+            width: 25%;
+            height: 70%;
+            top: 15%;
+            right: 8%;
+        }
+
+        .hero-tag {
+            position: absolute;
+            top: 110px;
+            left: 40px;
+            font-size: 10px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .hero-year {
+            position: absolute;
+            top: 110px;
+            right: 40px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            writing-mode: vertical-rl;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+
+        .hero-eyebrow {
+            font-size: 10px;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(52px, 7vw, 96px);
+            font-weight: 300;
+            line-height: 1.0;
+            margin-bottom: 28px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            line-height: 1.75;
+            color: rgba(245, 242, 237, 0.6);
+            max-width: 420px;
+            margin-bottom: 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            background: var(--gold);
+            color: var(--black);
+            padding: 14px 32px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+        }
+
+        .btn-ghost {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(245, 242, 237, 0.65);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .btn-ghost:hover {
+            color: var(--white);
+        }
+
+        .btn-ghost span {
+            width: 28px;
+            height: 1px;
+            background: currentColor;
+            display: inline-block;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollAnim 1.8s ease infinite;
+        }
+
+        @keyframes scrollAnim {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+
+            50% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+
+            51% {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 40px;
+        }
+
+        .section-label {
+            font-size: 10px;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4vw, 60px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        /* ABOUT */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            border-top: 1px solid rgba(245, 242, 237, 0.07);
+        }
+
+        .about-text p {
+            font-size: 15px;
+            line-height: 1.85;
+            color: rgba(245, 242, 237, 0.65);
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+        }
+
+        .stat-box {
+            background: rgba(245, 242, 237, 0.03);
+            border: 1px solid rgba(245, 242, 237, 0.06);
+            padding: 28px 24px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.4s;
+        }
+
+        .stat-box:hover::before {
+            height: 100%;
+        }
+
+        .stat-box:hover {
+            background: rgba(184, 155, 106, 0.05);
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 300;
+            color: var(--gold-light);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* SPACES */
+        #spaces {
+            background: #0d0d0b;
+            border-top: 1px solid rgba(245, 242, 237, 0.07);
+        }
+
+        .spaces-header {
+            max-width: 600px;
+            margin-bottom: 60px;
+        }
+
+        .spaces-header p {
+            font-size: 15px;
+            color: rgba(245, 242, 237, 0.55);
+            line-height: 1.75;
+            margin-top: 16px;
+        }
+
+        .spaces-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .space-card {
+            aspect-ratio: 3/4;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .space-card:first-child {
+            aspect-ratio: auto;
+            grid-row: span 2;
+        }
+
+        .space-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .space-card-bg {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* fake images using CSS */
+        .space-mock {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .space-mock-1 {
+            background: linear-gradient(160deg, #1c1a14 30%, #2a2518);
+        }
+
+        .space-mock-2 {
+            background: linear-gradient(160deg, #161410 30%, #221f18);
+        }
+
+        .space-mock-3 {
+            background: linear-gradient(160deg, #1a1914 30%, #252215);
+        }
+
+        .space-mock-4 {
+            background: linear-gradient(160deg, #131210 30%, #1e1c16);
+        }
+
+        .space-mock-5 {
+            background: linear-gradient(160deg, #181614 30%, #231f17);
+        }
+
+        .mock-decor {
+            position: absolute;
+            border: 1px solid rgba(184, 155, 106, 0.15);
+        }
+
+        .space-card:hover .space-mock {
+            transform: scale(1.06);
+        }
+
+        .space-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+        }
+
+        .space-num {
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .space-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 300;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .space-desc {
+            font-size: 12px;
+            color: rgba(245, 242, 237, 0.5);
+        }
+
+        /* FEATURES */
+        #features {
+            border-top: 1px solid rgba(245, 242, 237, 0.07);
+        }
+
+        .features-inner {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(245, 242, 237, 0.06);
+            transition: padding-left 0.3s;
+            cursor: default;
+        }
+
+        .feature-item:hover {
+            padding-left: 8px;
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(184, 155, 106, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .feature-text h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .features-visual {
+            position: relative;
+            background: rgba(245, 242, 237, 0.02);
+            border: 1px solid rgba(245, 242, 237, 0.06);
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .features-quote {
+            text-align: center;
+            padding: 40px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .features-quote blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(24px, 3vw, 36px);
+            font-style: italic;
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .features-quote cite {
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .fv-lines {
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(184, 155, 106, 0.04) 60px, rgba(184, 155, 106, 0.04) 61px),
+                repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(184, 155, 106, 0.04) 60px, rgba(184, 155, 106, 0.04) 61px);
+        }
+
+        /* LOCATION */
+        #location {
+            background: #0d0d0b;
+            border-top: 1px solid rgba(245, 242, 237, 0.07);
+        }
+
+        .location-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .location-map {
+            aspect-ratio: 1;
+            background: rgba(245, 242, 237, 0.03);
+            border: 1px solid rgba(245, 242, 237, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-grid {
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(184, 155, 106, 0.07) 30px, rgba(184, 155, 106, 0.07) 31px),
+                repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(184, 155, 106, 0.07) 30px, rgba(184, 155, 106, 0.07) 31px);
+        }
+
+        .map-roads {
+            position: absolute;
+            inset: 20px;
+        }
+
+        .map-roads svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        .pin-ring {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(184, 155, 106, 0.4);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: ringPulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes ringPulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        .map-label {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid rgba(184, 155, 106, 0.3);
+            padding: 6px 12px;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            margin-top: 12px;
+        }
+
+        .location-info p {
+            font-size: 15px;
+            line-height: 1.85;
+            color: rgba(245, 242, 237, 0.6);
+            margin-bottom: 32px;
+        }
+
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(245, 242, 237, 0.06);
+            font-size: 13px;
+        }
+
+        .detail-row .dl {
+            color: var(--text-muted);
+            min-width: 100px;
+        }
+
+        .detail-row .dv {
+            color: var(--white);
+        }
+
+        /* CONTACT */
+        #contact {
+            border-top: 1px solid rgba(245, 242, 237, 0.07);
+            text-align: center;
+        }
+
+        .contact-inner {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .contact-inner .section-title {
+            margin-bottom: 16px;
+        }
+
+        .contact-inner p {
+            font-size: 15px;
+            color: rgba(245, 242, 237, 0.55);
+            line-height: 1.75;
+            margin-bottom: 40px;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        input,
+        textarea {
+            background: transparent;
+            border: 1px solid rgba(245, 242, 237, 0.12);
+            padding: 14px 16px;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            outline: none;
+            transition: border-color 0.3s;
+            width: 100%;
+            resize: none;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: rgba(184, 155, 106, 0.5);
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid rgba(245, 242, 237, 0.07);
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--white);
+            letter-spacing: 0.1em;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: rgba(122, 117, 112, 0.6);
+        }
+
+        /* ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav {
+                padding: 0 24px;
+            }
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            section {
+                padding: 70px 24px;
+            }
+
+            .hero {
+                padding: 0 24px 60px;
+            }
+
+            .hero-tag {
+                left: 24px;
+            }
+
+            .hero-year {
+                display: none;
+            }
+
+            #about {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .spaces-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .space-card:first-child {
+                grid-row: auto;
+                aspect-ratio: 3/4;
+                grid-column: span 2;
+            }
+
+            .features-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .location-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            footer {
+                padding: 28px 24px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .spaces-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .space-card:first-child {
+                grid-column: auto;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-ghost {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav id="mainNav">
+        <a href="#" class="nav-logo">MM <span>Glass House</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#spaces">Spaces</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Book a Visit</a>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- SIDE OVERLAY -->
+    <div class="side-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <!-- SIDE MENU -->
+    <div class="side-menu" id="sideMenu">
+        <nav-label>Navigation</nav-label>
+        <ul class="side-links">
+            <li><a href="#about" onclick="toggleMenu()">About <span class="arrow">→</span></a></li>
+            <li><a href="#spaces" onclick="toggleMenu()">Spaces <span class="arrow">→</span></a></li>
+            <li><a href="#features" onclick="toggleMenu()">Features <span class="arrow">→</span></a></li>
+            <li><a href="#location" onclick="toggleMenu()">Location <span class="arrow">→</span></a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Contact <span class="arrow">→</span></a></li>
+        </ul>
+        <div class="side-footer">
+            <p>No. 42, Whitefield Main Road<br>Bangalore — 560066<br><br>
+                <a href="tel:+919876543210">+91 98765 43210</a><br>
+                <a href="mailto:hello@mmglasshouse.in">hello@mmglasshouse.in</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="glass-pane pane-1"></div>
+            <div class="glass-pane pane-2"></div>
+            <div class="glass-pane pane-3"></div>
+        </div>
+        <span class="hero-tag">Est. 2019 — Bangalore</span>
+        <span class="hero-year">2 0 2 4</span>
+
+        <div class="hero-content reveal">
+            <p class="hero-eyebrow">Where Glass Meets Light</p>
+            <h1 class="hero-title">MM <em>Glass</em><br>House</h1>
+            <p class="hero-desc">A landmark modernist residence in the heart of Bangalore — where architecture dissolves
+                into landscape through walls of floor-to-ceiling glass.</p>
+            <div class="hero-actions">
+                <a href="#spaces" class="btn-primary">Explore Spaces</a>
+                <a href="#about" class="btn-ghost"><span></span> Our Story</a>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            Scroll
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-text reveal">
+            <p class="section-label">About MM Glass House</p>
+            <h2 class="section-title">A House That<br><em>Holds No Secrets</em></h2>
+            <p>MM Glass House is a private architectural residence and curated event space located in Whitefield,
+                Bangalore. Completed in 2019, the structure spans 8,400 sq ft across two levels of seamless glass and
+                reinforced steel — a meditation on transparency, light, and the boundary between shelter and sky.</p>
+            <p>Designed by principal architect Madhav Menon, the building draws on the legacy of Mies van der Rohe and
+                Charles and Ray Eames while remaining deeply rooted in Bangalore's climate and landscape. Every pane is
+                angled to capture morning light without heat, framing views of the surrounding garden canopy.</p>
+        </div>
+        <div class="about-stats reveal">
+            <div class="stat-box">
+                <div class="stat-num">8,400</div>
+                <div class="stat-label">Sq ft total area</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">240+</div>
+                <div class="stat-label">Glass panels</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">2019</div>
+                <div class="stat-label">Year completed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">7</div>
+                <div class="stat-label">Distinct spaces</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPACES -->
+    <section id="spaces">
+        <div class="spaces-header reveal">
+            <p class="section-label">Our Spaces</p>
+            <h2 class="section-title">Seven <em>Rooms</em><br>of Light</h2>
+            <p>Each space is a distinct experience — shaped by the angle of the sun, the depth of the overhang, and the
+                particular view it frames.</p>
+        </div>
+        <div class="spaces-grid reveal">
+            <div class="space-card">
+                <div class="space-mock space-mock-1">
+                    <div class="mock-decor" style="top:10%;left:10%;right:10%;bottom:10%;"></div>
+                    <div class="mock-decor" style="top:25%;left:25%;right:5%;bottom:5%;"></div>
+                </div>
+                <div class="space-overlay">
+                    <div class="space-num">01</div>
+                    <div class="space-name">The Glass Pavilion</div>
+                    <div class="space-desc">Primary living space · 2,400 sq ft</div>
+                </div>
+            </div>
+            <div class="space-card">
+                <div class="space-mock space-mock-2">
+                    <div class="mock-decor" style="top:20%;left:15%;right:15%;height:1px;"></div>
+                    <div class="mock-decor" style="bottom:20%;left:15%;right:15%;height:1px;"></div>
+                </div>
+                <div class="space-overlay">
+                    <div class="space-num">02</div>
+                    <div class="space-name">Sky Terrace</div>
+                    <div class="space-desc">Open air · Upper level</div>
+                </div>
+            </div>
+            <div class="space-card">
+                <div class="space-mock space-mock-3">
+                    <div class="mock-decor" style="top:30%;left:20%;width:60%;height:40%;"></div>
+                </div>
+                <div class="space-overlay">
+                    <div class="space-num">03</div>
+                    <div class="space-name">The Atrium</div>
+                    <div class="space-desc">Events & gatherings · 1,200 sq ft</div>
+                </div>
+            </div>
+            <div class="space-card">
+                <div class="space-mock space-mock-4">
+                    <div class="mock-decor" style="inset:15%;"></div>
+                </div>
+                <div class="space-overlay">
+                    <div class="space-num">04</div>
+                    <div class="space-name">Garden Suite</div>
+                    <div class="space-desc">Private suite · Garden level</div>
+                </div>
+            </div>
+            <div class="space-card">
+                <div class="space-mock space-mock-5">
+                    <div class="mock-decor" style="top:10%;left:30%;width:1px;height:80%;"></div>
+                    <div class="mock-decor" style="top:10%;right:30%;width:1px;height:80%;"></div>
+                </div>
+                <div class="space-overlay">
+                    <div class="space-num">05</div>
+                    <div class="space-name">Study</div>
+                    <div class="space-desc">Library & workspace · Mezzanine</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="features-inner">
+            <div class="reveal">
+                <p class="section-label">Why MM Glass House</p>
+                <h2 class="section-title">Built for<br><em>Living</em></h2>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">◈</div>
+                        <div class="feature-text">
+                            <h4>Low-E Double Glazing</h4>
+                            <p>All panels use low-emissivity glass to maximize natural light while minimizing heat and
+                                UV ingress — ideal for Bangalore's climate.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">◉</div>
+                        <div class="feature-text">
+                            <h4>Passive Cooling Design</h4>
+                            <p>Deep overhangs, strategic orientation, and cross-ventilation eliminate the need for
+                                mechanical cooling for over 9 months of the year.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">◐</div>
+                        <div class="feature-text">
+                            <h4>Solar-Powered</h4>
+                            <p>A rooftop 22kW solar array powers the entire property. The house returns energy to the
+                                grid on most days.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">◇</div>
+                        <div class="feature-text">
+                            <h4>Rainwater Harvesting</h4>
+                            <p>Integrated 80,000-litre underground cisterns harvest and recycle rainwater for irrigation
+                                and domestic use.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">◎</div>
+                        <div class="feature-text">
+                            <h4>Smart Home Systems</h4>
+                            <p>Full KNX automation for lighting, shading, climate, security, and AV — controllable from
+                                anywhere in the world.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="features-visual reveal">
+                <div class="fv-lines"></div>
+                <div class="features-quote">
+                    <blockquote>"We don't build walls. We build frames for the world outside."</blockquote>
+                    <cite>Madhav Menon, Principal Architect</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location">
+        <div class="location-inner">
+            <div class="reveal">
+                <p class="section-label">Find Us</p>
+                <h2 class="section-title">Whitefield,<br><em>Bangalore</em></h2>
+                <p>Set within a mature canopied plot in Whitefield — one of Bangalore's most established residential
+                    neighbourhoods — MM Glass House sits 25km from the city centre, surrounded by quiet tree-lined roads
+                    and proximity to Bangalore's finest restaurants, galleries, and cultural venues.</p>
+                <div class="location-details">
+                    <div class="detail-row">
+                        <span class="dl">Address</span>
+                        <span class="dv">No. 42, Whitefield Main Road, Bangalore — 560066</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="dl">Nearest Metro</span>
+                        <span class="dv">Whitefield (Kadugodi) — 1.2 km</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="dl">Airport</span>
+                        <span class="dv">Kempegowda International — 42 km</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="dl">Phone</span>
+                        <span class="dv">+91 98765 43210</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="dl">Email</span>
+                        <span class="dv">hello@mmglasshouse.in</span>
+                    </div>
+                </div>
+            </div>
+            <div class="location-map reveal">
+                <div class="map-grid"></div>
+                <div class="map-roads">
+                    <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="0" y1="150" x2="300" y2="150" stroke="rgba(184,155,106,0.25)" stroke-width="2" />
+                        <line x1="150" y1="0" x2="150" y2="300" stroke="rgba(184,155,106,0.25)" stroke-width="2" />
+                        <line x1="0" y1="80" x2="300" y2="80" stroke="rgba(184,155,106,0.1)" stroke-width="1" />
+                        <line x1="0" y1="220" x2="300" y2="220" stroke="rgba(184,155,106,0.1)" stroke-width="1" />
+                        <line x1="80" y1="0" x2="80" y2="300" stroke="rgba(184,155,106,0.1)" stroke-width="1" />
+                        <line x1="220" y1="0" x2="220" y2="300" stroke="rgba(184,155,106,0.1)" stroke-width="1" />
+                        <rect x="90" y="90" width="48" height="32" stroke="rgba(184,155,106,0.15)"
+                            fill="rgba(184,155,106,0.03)" />
+                        <rect x="165" y="100" width="36" height="24" stroke="rgba(184,155,106,0.15)"
+                            fill="rgba(184,155,106,0.03)" />
+                        <rect x="90" y="175" width="56" height="36" stroke="rgba(184,155,106,0.15)"
+                            fill="rgba(184,155,106,0.03)" />
+                        <rect x="170" y="165" width="40" height="40" stroke="rgba(184,155,106,0.15)"
+                            fill="rgba(184,155,106,0.03)" />
+                    </svg>
+                </div>
+                <div class="map-pin">
+                    <div class="pin-ring"></div>
+                    <div class="pin-dot"></div>
+                    <div class="map-label">MM Glass House</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-inner reveal">
+            <p class="section-label">Get in Touch</p>
+            <h2 class="section-title">Book a<br><em>Private Tour</em></h2>
+            <p>Whether you're interested in a private stay, an event booking, or simply want to experience the
+                architecture — we'd love to welcome you.</p>
+            <div class="input-group">
+                <div class="form-row">
+                    <input type="text" placeholder="Your name">
+                    <input type="email" placeholder="Email address">
+                </div>
+                <input type="text" placeholder="Phone number">
+                <textarea placeholder="Tell us about your interest..."></textarea>
+            </div>
+            <div class="contact-actions">
+                <a href="#" class="btn-primary" onclick="return false;">Send Enquiry</a>
+                <a href="tel:+919876543210" class="btn-ghost"><span></span> Call Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">MM <span>Glass House</span></div>
+        <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#spaces">Spaces</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="footer-copy">© 2024 MM Glass House, Bangalore. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            cursor.style.left = mx - 4 + 'px';
+            cursor.style.top = my - 4 + 'px';
+        });
+        function animRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * 0.12;
+            ring.style.left = rx + 'px';
+            ring.style.top = ry + 'px';
+            requestAnimationFrame(animRing);
+        }
+        animRing();
+
+        // Nav scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // Side menu
+        function toggleMenu() {
+            const m = document.getElementById('sideMenu');
+            const o = document.getElementById('overlay');
+            const h = document.getElementById('hamburger');
+            const open = m.classList.toggle('open');
+            o.classList.toggle('open', open);
+            h.classList.toggle('open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => io.observe(el));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Glass House</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        /* NAV */
+        nav {
+            background: #1a1a2e;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .logo {
+            color: #f97316;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        nav ul a:hover {
+            color: #f97316;
+        }
+
+        /* HERO */
+        .hero {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            color: #f97316;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #aaa;
+            max-width: 520px;
+            margin: 0 auto 32px;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-orange {
+            background: #f97316;
+            color: white;
+        }
+
+        .btn-orange:hover {
+            background: #fb923c;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid #555;
+        }
+
+        .btn-outline:hover {
+            border-color: #f97316;
+            color: #f97316;
+        }
+
+        /* STATS */
+        .stats {
+            background: #f97316;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 28px 40px;
+        }
+
+        .stat {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-num {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        /* SECTION */
+        section {
+            padding: 70px 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+
+        .section-title span {
+            color: #f97316;
+        }
+
+        .section-sub {
+            color: #777;
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+        }
+
+        /* ABOUT */
+        #about {
+            background: #f9f9f9;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-grid img {
+            width: 100%;
+            border-radius: 10px;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .about-grid ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .about-grid ul li {
+            display: flex;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: #444;
+        }
+
+        .about-grid ul li::before {
+            content: "✔";
+            color: #f97316;
+            font-weight: bold;
+        }
+
+        /* PRODUCTS */
+        #products {
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 24px rgba(249, 115, 22, 0.2);
+            border-color: #f97316;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 18px;
+        }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 0.83rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* GALLERY */
+        #gallery {
+            background: #f9f9f9;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* CONTACT */
+        #contact {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            font-size: 1.3rem;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #f97316;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .info-val {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            padding: 11px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+            font-family: Arial, sans-serif;
+        }
+
+        form input:focus,
+        form textarea:focus,
+        form select:focus {
+            border-color: #f97316;
+        }
+
+        form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        form button {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #fb923c;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1a1a2e;
+            color: #aaa;
+            text-align: center;
+            padding: 24px 40px;
+            font-size: 0.85rem;
+        }
+
+        footer span {
+            color: #f97316;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .about-grid,
+            .products-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                gap: 28px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a class="logo" href="#">MM <span>Glass</span> House</a>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1>MM <span>Glass House</span></h1>
+        <p>Your one-stop shop for Glass, Doors, Plywoods, Locks & Kitchen Accessories. Quality products at the best
+            price.</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn btn-orange">Our Products</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-num">15+</div>
+            <div class="stat-lbl">Years Experience</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">1000+</div>
+            <div class="stat-lbl">Happy Customers</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">500+</div>
+            <div class="stat-lbl">Projects Done</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl">Quality Assured</div>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="section-title">About <span>Us</span></div>
+        <div class="section-sub">Know more about MM Glass House</div>
+        <div class="about-grid">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80" alt="Our Shop">
+            <div>
+                <p style="color:#555; line-height:1.8; font-size:0.95rem;">MM Glass House is a trusted hardware shop
+                    providing high-quality plywoods, glasses, doors, locks and kitchen accessories. We serve homes,
+                    offices and businesses with the best products and professional installation service.</p>
+                <ul>
+                    <li>Wide range of plain, toughened & frosted glass</li>
+                    <li>Premium plywoods — all grades and sizes</li>
+                    <li>Doors, locks, handles & all hardware accessories</li>
+                    <li>Kitchen accessories & modular fittings</li>
+                    <li>Professional installation at your doorstep</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="section-title">Our <span>Products</span></div>
+        <div class="section-sub">Everything you need for your home or office</div>
+        <div class="products-grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Glass">
+                <div class="card-body">
+                    <div class="card-title">🪟 Glass Works</div>
+                    <p class="card-desc">Plain, toughened, frosted and decorative glass for windows, doors and
+                        partitions.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80" alt="Doors">
+                <div class="card-body">
+                    <div class="card-title">🚪 Doors</div>
+                    <p class="card-desc">Wooden, glass and aluminium doors for interiors and exteriors. Custom sizes
+                        available.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=600&q=80" alt="Plywood">
+                <div class="card-body">
+                    <div class="card-title">🪵 Plywoods</div>
+                    <p class="card-desc">BWR, marine and commercial plywoods. All grades and thicknesses available.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Hardware">
+                <div class="card-body">
+                    <div class="card-title">🔒 Locks & Hardware</div>
+                    <p class="card-desc">Door locks, handles, hinges and all types of hardware fittings.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Kitchen">
+                <div class="card-body">
+                    <div class="card-title">🍳 Kitchen Accessories</div>
+                    <p class="card-desc">Modular kitchen fittings, cabinet accessories and organizers.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Shower">
+                <div class="card-body">
+                    <div class="card-title">🛁 Shower Enclosures</div>
+                    <p class="card-desc">Frameless glass shower enclosures with premium stainless steel fittings.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-title">Our <span>Gallery</span></div>
+        <div class="section-sub">Some of our recent work</div>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Glass Partition">
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Shower">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Kitchen">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80" alt="Door">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Glass">
+            <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=600&q=80" alt="Plywood">
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">Contact <span>Us</span></div>
+        <div class="section-sub">Visit our shop or send us a message</div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <div class="info-label">Location</div>
+                        <div class="info-val">MM Glass House, Main Road,<br>Your City, State – 500001</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div>
+                        <div class="info-label">Phone</div>
+                        <div class="info-val">+91 98765 43210</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📱</div>
+                    <div>
+                        <div class="info-label">WhatsApp</div>
+                        <div class="info-val">+91 98765 43210</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🕐</div>
+                    <div>
+                        <div class="info-label">Working Hours</div>
+                        <div class="info-val">Mon – Sat: 9 AM – 7 PM<br>Sunday: Closed</div>
+                    </div>
+                </div>
+            </div>
+            <form onsubmit="handleSubmit(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="tel" placeholder="Phone Number">
+                <select>
+                    <option value="">Select Product / Service</option>
+                    <option>Glass Works</option>
+                    <option>Doors</option>
+                    <option>Plywoods</option>
+                    <option>Locks & Hardware</option>
+                    <option>Kitchen Accessories</option>
+                    <option>Shower Enclosures</option>
+                    <option>Other</option>
+                </select>
+                <textarea placeholder="Your message..."></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 <span>MM Glass House</span>. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.textContent = '✓ Sent!';
+            btn.style.background = '#22c55e';
+            setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; e.target.reset(); }, 3000);
+        }
+    </script>
+
+</body>
+
+</html>

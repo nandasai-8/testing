@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Glass House – Glass, Plywood, Doors & Hardware</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --orange: #F97316;
+            --orange-light: #FB923C;
+            --dark: #0A0F1A;
+            --darker: #060B14;
+            --card: #111827;
+            --card2: #1A2535;
+            --border: #1E2D3D;
+            --text: #E2E8F0;
+            --muted: #94A3B8;
+            --white: #F8FAFC;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.5);
+            --glow: 0 8px 32px rgba(249, 115, 22, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text);
+            background: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(10, 15, 26, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .logo-text span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--orange);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--orange) !important;
+            color: white !important;
+            padding: 9px 24px;
+            border-radius: 6px;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--orange-light) !important;
+            box-shadow: var(--glow);
+            transform: translateY(-1px);
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            padding-top: 72px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+            filter: brightness(0.25);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 15, 26, 0.85) 50%, rgba(249, 115, 22, 0.08) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 72px;
+            max-width: 760px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(249, 115, 22, 0.15);
+            color: var(--orange);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 28px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 24px;
+            animation: fadeUp 0.8s 0.1s ease both;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--orange);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: rgba(226, 232, 240, 0.75);
+            line-height: 1.8;
+            max-width: 520px;
+            margin-bottom: 40px;
+            animation: fadeUp 0.9s 0.2s ease both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            animation: fadeUp 1s 0.3s ease both;
+        }
+
+        .btn {
+            padding: 13px 32px;
+            border-radius: 8px;
+            font-family: 'Outfit';
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s;
+            border: none;
+        }
+
+        .btn-orange {
+            background: var(--orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--white);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 56px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeUp 1s 0.4s ease both;
+        }
+
+        .hero-stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--orange);
+            line-height: 1;
+        }
+
+        .hero-stat-lbl {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* ── PRODUCTS STRIP ── */
+        .products-strip {
+            background: var(--orange);
+            padding: 16px 72px;
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .strip-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .strip-dot {
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+
+        /* ── ABOUT ── */
+        #about {
+            padding: 100px 72px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: center;
+            background: var(--darker);
+        }
+
+        .about-img-wrap {
+            position: relative;
+        }
+
+        .about-main-img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+            border: 1px solid var(--border);
+        }
+
+        .about-tag {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--orange);
+            color: white;
+            padding: 20px 28px;
+            border-radius: 12px;
+            box-shadow: var(--glow);
+            text-align: center;
+        }
+
+        .about-tag-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .about-tag-lbl {
+            font-size: 0.72rem;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        .section-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .section-heading em {
+            color: var(--orange);
+            font-style: italic;
+        }
+
+        .section-body {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.85;
+            margin-bottom: 32px;
+        }
+
+        .about-points {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .about-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .about-dot {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            background: rgba(249, 115, 22, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            color: var(--orange);
+            margin-top: 1px;
+        }
+
+        /* ── PRODUCTS ── */
+        #products {
+            padding: 100px 72px;
+            background: var(--dark);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 52px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: all 0.35s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--glow);
+            border-color: rgba(249, 115, 22, 0.4);
+        }
+
+        .product-card:hover .pc-img {
+            transform: scale(1.06);
+        }
+
+        .pc-img-wrap {
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .pc-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .pc-body {
+            padding: 22px 24px;
+        }
+
+        .pc-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .pc-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .pc-link {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pc-arrow {
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover .pc-arrow {
+            transform: translateX(5px);
+        }
+
+        /* ── GALLERY ── */
+        #gallery {
+            padding: 100px 72px;
+            background: var(--darker);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 220px 220px;
+            gap: 12px;
+            margin-top: 52px;
+        }
+
+        .g-item {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.35s;
+        }
+
+        .g-item:hover {
+            border-color: rgba(249, 115, 22, 0.5);
+            box-shadow: var(--glow);
+        }
+
+        .g-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .g-item:hover .g-overlay {
+            opacity: 1;
+        }
+
+        .g-item:nth-child(1) {
+            grid-column: span 2;
+        }
+
+        .g-item:nth-child(5) {
+            grid-column: span 2;
+        }
+
+        .g-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            display: block;
+        }
+
+        .g-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(249, 115, 22, 0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.35s;
+            display: flex;
+            align-items: flex-end;
+            padding: 18px;
+        }
+
+        .g-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ── WHY US ── */
+        #why {
+            padding: 100px 72px;
+            background: var(--dark);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 52px;
+        }
+
+        .why-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px 28px;
+            transition: all 0.3s;
+        }
+
+        .why-card:hover {
+            border-color: rgba(249, 115, 22, 0.35);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .why-icon {
+            font-size: 2rem;
+            margin-bottom: 18px;
+            width: 56px;
+            height: 56px;
+            background: rgba(249, 115, 22, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .why-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .why-desc {
+            font-size: 0.83rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            padding: 100px 72px;
+            background: var(--darker);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 72px;
+            margin-top: 56px;
+        }
+
+        .contact-left {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .c-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .c-icon {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            background: rgba(249, 115, 22, 0.12);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .c-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--orange);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .c-val {
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .f-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .f-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .f-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .f-group input,
+        .f-group textarea,
+        .f-group select {
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Outfit';
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--card2);
+            outline: none;
+            transition: border 0.25s, box-shadow 0.25s;
+            /* -webkit-appearance: none; */
+        }
+
+        .f-group input:focus,
+        .f-group textarea:focus,
+        .f-group select:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+        }
+
+        .f-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .f-group select option {
+            background: var(--card2);
+        }
+
+        .submit-btn {
+            padding: 14px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Outfit';
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+
+        /* ── MAP PLACEHOLDER ── */
+        .map-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .map-box span {
+            font-size: 2rem;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #060B14;
+            padding: 40px 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .f-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .f-logo span {
+            color: var(--orange);
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .f-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .f-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: color 0.2s;
+        }
+
+        .f-links a:hover {
+            color: var(--orange);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 0 24px;
+            }
+
+            #about {
+                grid-template-columns: 1fr;
+                padding: 70px 24px;
+            }
+
+            #products,
+            #gallery,
+            #contact,
+            #why {
+                padding: 70px 24px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .g-item:nth-child(1),
+            .g-item:nth-child(5) {
+                grid-column: span 1;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .f-row {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+                padding: 28px 24px;
+            }
+
+            .products-strip {
+                padding: 14px 24px;
+                gap: 28px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <a href="#hero" class="logo">
+            <div class="logo-icon">🪟</div>
+            <div class="logo-text">MM <span>Glass</span> House</div>
+        </a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact" class="nav-cta">Get a Quote</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🏪 Hardware Shop — Est. 2009</div>
+            <h1>Glass, Doors &<br><em>Hardware</em> for<br>Every Space</h1>
+            <p class="hero-desc">MM Glass House — your one-stop shop for plywoods, glasses, doors, locks and kitchen
+                accessories. Quality products, expert installation.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-orange">Our Products →</a>
+                <a href="#contact" class="btn btn-ghost">Get Free Quote</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="hero-stat-num">15+</div>
+                    <div class="hero-stat-lbl">Years Experience</div>
+                </div>
+                <div>
+                    <div class="hero-stat-num">1000+</div>
+                    <div class="hero-stat-lbl">Happy Customers</div>
+                </div>
+                <div>
+                    <div class="hero-stat-num">500+</div>
+                    <div class="hero-stat-lbl">Projects Done</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STRIP -->
+    <div class="products-strip">
+        <div class="strip-item">🪟 Glasses</div>
+        <div class="strip-dot"></div>
+        <div class="strip-item">🚪 Doors</div>
+        <div class="strip-dot"></div>
+        <div class="strip-item">🪵 Plywoods</div>
+        <div class="strip-dot"></div>
+        <div class="strip-item">🔒 Locks</div>
+        <div class="strip-dot"></div>
+        <div class="strip-item">🍳 Kitchen Accessories</div>
+        <div class="strip-dot"></div>
+        <div class="strip-item">🔧 Hardware</div>
+        <div class="strip-dot"></div>
+        <div class="strip-item">🛁 Shower Enclosures</div>
+        <div class="strip-dot"></div>
+        <div class="strip-item">🪞 Mirrors</div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-img-wrap reveal">
+            <img class="about-main-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80"
+                alt="MM Glass House Shop" loading="lazy">
+            <div class="about-tag">
+                <div class="about-tag-num">15+</div>
+                <div class="about-tag-lbl">Years Trusted</div>
+            </div>
+        </div>
+        <div class="reveal">
+            <div class="section-eyebrow">About Us</div>
+            <h2 class="section-heading">Your Local<br><em>Hardware Experts</em></h2>
+            <p class="section-body">MM Glass House is a trusted hardware shop providing high-quality plywoods, glasses,
+                doors, locks, and kitchen accessories. We serve homes, offices, and businesses with premium products and
+                professional installation.</p>
+            <div class="about-points">
+                <div class="about-point">
+                    <div class="about-dot">✓</div>
+                    <span>Wide range of glasses — plain, toughened, frosted & decorative</span>
+                </div>
+                <div class="about-point">
+                    <div class="about-dot">✓</div>
+                    <span>Premium plywoods from top brands like Greenply & CenturyPly</span>
+                </div>
+                <div class="about-point">
+                    <div class="about-dot">✓</div>
+                    <span>Doors, locks, handles & all hardware accessories</span>
+                </div>
+                <div class="about-point">
+                    <div class="about-dot">✓</div>
+                    <span>Professional installation at your doorstep</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+        <div class="section-header reveal">
+            <div>
+                <div class="section-eyebrow">What We Sell</div>
+                <h2 class="section-heading">Our <em>Products</em></h2>
+            </div>
+            <p style="max-width:340px; color:var(--muted); font-size:0.9rem; line-height:1.7;">Everything you need for
+                your home or office, all in one place.</p>
+        </div>
+        <div class="products-grid">
+
+            <div class="product-card reveal">
+                <div class="pc-img-wrap">
+                    <img class="pc-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+                        alt="Glass" loading="lazy">
+                </div>
+                <div class="pc-body">
+                    <div class="pc-name">🪟 Glass Works</div>
+                    <p class="pc-desc">Plain, toughened, frosted, tinted and decorative glass for windows, doors,
+                        partitions and more.</p>
+                    <div class="pc-link">Enquire Now <span class="pc-arrow">→</span></div>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="pc-img-wrap">
+                    <img class="pc-img" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80"
+                        alt="Doors" loading="lazy">
+                </div>
+                <div class="pc-body">
+                    <div class="pc-name">🚪 Doors</div>
+                    <p class="pc-desc">Wooden, glass, aluminium and PVC doors for interiors and exteriors. Custom sizes
+                        available.</p>
+                    <div class="pc-link">Enquire Now <span class="pc-arrow">→</span></div>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="pc-img-wrap">
+                    <img class="pc-img" src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=600&q=80"
+                        alt="Plywood" loading="lazy">
+                </div>
+                <div class="pc-body">
+                    <div class="pc-name">🪵 Plywoods</div>
+                    <p class="pc-desc">BWR, marine, commercial and decorative plywoods. All grades & thicknesses
+                        available.</p>
+                    <div class="pc-link">Enquire Now <span class="pc-arrow">→</span></div>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="pc-img-wrap">
+                    <img class="pc-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80"
+                        alt="Locks Hardware" loading="lazy">
+                </div>
+                <div class="pc-body">
+                    <div class="pc-name">🔒 Locks & Hardware</div>
+                    <p class="pc-desc">Door locks, handles, hinges, bolts and all types of hardware fittings for home
+                        and office.</p>
+                    <div class="pc-link">Enquire Now <span class="pc-arrow">→</span></div>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="pc-img-wrap">
+                    <img class="pc-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80"
+                        alt="Kitchen Accessories" loading="lazy">
+                </div>
+                <div class="pc-body">
+                    <div class="pc-name">🍳 Kitchen Accessories</div>
+                    <p class="pc-desc">Modular kitchen fittings, cabinet accessories, handles, baskets and organizers.
+                    </p>
+                    <div class="pc-link">Enquire Now <span class="pc-arrow">→</span></div>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="pc-img-wrap">
+                    <img class="pc-img" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80"
+                        alt="Shower Enclosure" loading="lazy">
+                </div>
+                <div class="pc-body">
+                    <div class="pc-name">🛁 Shower Enclosures</div>
+                    <p class="pc-desc">Frameless and semi-frameless glass shower enclosures with premium stainless steel
+                        fittings.</p>
+                    <div class="pc-link">Enquire Now <span class="pc-arrow">→</span></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <div class="reveal">
+            <div class="section-eyebrow">Our Work</div>
+            <h2 class="section-heading">Project <em>Gallery</em></h2>
+            <p style="color:var(--muted); font-size:0.9rem; margin-top:8px;">A glimpse of installations we've completed
+                for our customers.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="g-item reveal">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="Glass Partition"
+                    loading="lazy">
+                <div class="g-overlay">
+                    <div class="g-label">Glass Partitions</div>
+                </div>
+            </div>
+            <div class="g-item reveal">
+                <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500&q=80" alt="Shower"
+                    loading="lazy">
+                <div class="g-overlay">
+                    <div class="g-label">Shower Glass</div>
+                </div>
+            </div>
+            <div class="g-item reveal">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Kitchen"
+                    loading="lazy">
+                <div class="g-overlay">
+                    <div class="g-label">Kitchen Work</div>
+                </div>
+            </div>
+            <div class="g-item reveal">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&q=80" alt="Door"
+                    loading="lazy">
+                <div class="g-overlay">
+                    <div class="g-label">Door Installation</div>
+                </div>
+            </div>
+            <div class="g-item reveal">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Glass Work"
+                    loading="lazy">
+                <div class="g-overlay">
+                    <div class="g-label">Glass Windows</div>
+                </div>
+            </div>
+            <div class="g-item reveal">
+                <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=500&q=80" alt="Plywood"
+                    loading="lazy">
+                <div class="g-overlay">
+                    <div class="g-label">Plywood Supply</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why">
+        <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 52px;">
+            <div class="section-eyebrow">Why Choose Us</div>
+            <h2 class="section-heading">Why <em>MM Glass House?</em></h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <div class="why-icon">🏆</div>
+                <div class="why-title">Premium Quality</div>
+                <p class="why-desc">We source only the best materials from trusted manufacturers — no compromise on
+                    quality.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">💰</div>
+                <div class="why-title">Best Prices</div>
+                <p class="why-desc">Factory-direct pricing with no middlemen. Get the best value for your money.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">🔧</div>
+                <div class="why-title">Expert Installation</div>
+                <p class="why-desc">Skilled team for professional installation at your home or office — on time, every
+                    time.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">📞</div>
+                <div class="why-title">After-Sales Support</div>
+                <p class="why-desc">We stand behind our work. Full support and warranty on all products and
+                    installations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="reveal">
+            <div class="section-eyebrow">Get In Touch</div>
+            <h2 class="section-heading">Contact <em>Us</em></h2>
+            <p style="color:var(--muted); font-size:0.95rem; margin-top:8px;">Visit our shop or call us for a free
+                consultation and quote!</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-left reveal">
+                <div class="c-item">
+                    <div class="c-icon">📍</div>
+                    <div>
+                        <div class="c-label">Location</div>
+                        <div class="c-val">MM Glass House, Main Road,<br>Your City, State – 500001</div>
+                    </div>
+                </div>
+                <div class="c-item">
+                    <div class="c-icon">📞</div>
+                    <div>
+                        <div class="c-label">Phone</div>
+                        <div class="c-val">+91 98765 43210<br>+91 91234 56789</div>
+                    </div>
+                </div>
+                <div class="c-item">
+                    <div class="c-icon">📱</div>
+                    <div>
+                        <div class="c-label">WhatsApp</div>
+                        <div class="c-val">+91 98765 43210</div>
+                    </div>
+                </div>
+                <div class="c-item">
+                    <div class="c-icon">🕐</div>
+                    <div>
+                        <div class="c-label">Working Hours</div>
+                        <div class="c-val">Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: Closed</div>
+                    </div>
+                </div>
+                <div class="map-box">
+                    <span>📍</span>
+                    <p>Shop Location Map</p>
+                    <p style="font-size:0.75rem;">(Add Google Maps embed here)</p>
+                </div>
+            </div>
+            <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+                <div class="f-row">
+                    <div class="f-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Full name" required>
+                    </div>
+                    <div class="f-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+91 XXXXX XXXXX">
+                    </div>
+                </div>
+                <div class="f-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="you@example.com">
+                </div>
+                <div class="f-group">
+                    <label>Product / Service</label>
+                    <select>
+                        <option value="">Select a product...</option>
+                        <option>Glass Works</option>
+                        <option>Doors</option>
+                        <option>Plywoods</option>
+                        <option>Locks & Hardware</option>
+                        <option>Kitchen Accessories</option>
+                        <option>Shower Enclosures</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="f-group">
+                    <label>Message / Requirements</label>
+                    <textarea placeholder="Tell us what you need..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Enquiry →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="f-logo">MM <span>Glass</span> House</div>
+        <p>© 2025 MM Glass House. All rights reserved.</p>
+        <div class="f-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.submit-btn');
+            btn.textContent = '✓ Enquiry Sent!';
+            btn.style.background = '#22c55e';
+            setTimeout(() => {
+                btn.textContent = 'Send Enquiry →';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
